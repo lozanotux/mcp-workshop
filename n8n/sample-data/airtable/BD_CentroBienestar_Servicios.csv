@@ -1,0 +1,16 @@
+﻿Nombre del Servicio,Tipo,Duración (minutos),Precio (Euros),Especialista,Disponibilidad,Ubicación,Link de Reserva
+Masaje Descontracturante,Masaje,60,45,Laura Gómez,Lunes a Viernes,Sala 1,https://ivanalsigo.com/reservar/masaje-descontracturante
+Reiki Energético,Terapia Energética,45,40,Carlos Medina,Martes y Jueves,Sala 2,https://ivanalsigo.com/reservar/reiki-energetico
+Clase de Yoga Vinyasa,Clase Grupal,60,12,Andrea Ruiz,"Lunes,Miércoles y Viernes",Sala Yoga,https://ivanalsigo.com/reservar/yoga-vinyasa
+Terapia Craneosacral,Terapia Manual,50,50,Luis Pérez,Lunes a Sábado,Sala 3,https://ivanalsigo.com/reservar/craneosacral
+Masaje Relajante,Masaje,60,40,María Torres,Todos los días,Sala 1,https://ivanalsigo.com/reservar/masaje-relajante
+Meditación Guiada,Clase Grupal,30,8,Juan López,Martes y Jueves,Sala Zen,https://ivanalsigo.com/reservar/meditacion-guiada
+Clase de Pilates,Clase Grupal,60,10,Lucía Ramírez,Lunes a Viernes,Sala Pilates,https://ivanalsigo.com/reservar/pilates
+Masaje Deportivo,Masaje,70,55,Roberto Díaz,Miércoles y Viernes,Sala 2,https://ivanalsigo.com/reservar/masaje-deportivo
+Reflexología Podal,Terapia Manual,40,30,Carla Navarro,"Martes,Jueves y Sábado",Sala 3,https://ivanalsigo.com/reservar/reflexologia
+Clase de Respiración Consciente,Clase Grupal,45,9,Elena Moreno,Lunes y Viernes,Sala Zen,https://ivanalsigo.com/reservar/respiracion
+Masaje con Piedras Calientes,Masaje,70,60,Pedro González,Sábados y Domingos,Sala 1,https://ivanalsigo.com/reservar/piedras-calientes
+Terapia Floral (Bach),Terapia Alternativa,50,35,Silvia Vega,Martes y Jueves,Sala Terapias,https://ivanalsigo.com/reservar/terapia-floral
+Sesión de Acupuntura,Terapia Tradicional,50,45,Daniel Martín,Miércoles y Viernes,Sala 2,https://ivanalsigo.com/reservar/acupuntura
+Clase de Yoga Restaurativo,Clase Grupal,60,12,Ana Castillo,Jueves y Sábado,Sala Yoga,https://ivanalsigo.com/reservar/yoga-restaurativo
+Masaje Tailandés,Masaje,75,65,Patricia Ruiz,Viernes y Domingo,Sala 3,https://ivanalsigo.com/reservar/masaje-tailandes

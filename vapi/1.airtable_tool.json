@@ -1,0 +1,49 @@
+{
+    "id": "80f8b897-5ec5-4fea-b90f-1bc1dcba36b7",
+    "createdAt": "2026-01-16T18:38:30.152Z",
+    "updatedAt": "2026-01-16T18:47:37.594Z",
+    "type": "apiRequest",
+    "function": {
+      "name": "api_request_tool"
+    },
+    "messages": [
+      {
+        "type": "request-start",
+        "blocking": false
+      }
+    ],
+    "orgId": "e7249e54-29cb-44e7-8ef3-ec6c26b38f94",
+    "name": "obtener_servicios",
+    "url": "https://api.airtable.com/v0/$DATABASE_ID/$TABLE_ID",
+    "method": "GET",
+    "headers": {
+      "type": "object",
+      "properties": {
+        "Authorization": {
+          "type": "string",
+          "value": "Bearer verlargetoken..."
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "description": "",
+          "type": "string",
+          "default": "Tipo"
+        }
+      }
+    },
+    "variableExtractionPlan": {
+      "schema": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      },
+      "aliases": []
+    }
+  }

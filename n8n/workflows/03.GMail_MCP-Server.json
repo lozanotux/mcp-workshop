@@ -1,0 +1,173 @@
+{
+  "name": "GMail_MCP-Server",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "95476a7b-c868-431c-a190-ca42f3fc95a4"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        -32
+      ],
+      "id": "211dd1c9-3334-458a-9ce3-d5aff6f5b1e7",
+      "name": "MCP Server Trigger",
+      "webhookId": "95476a7b-c868-431c-a190-ca42f3fc95a4"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        -176,
+        208
+      ],
+      "id": "ea541210-f9ba-4a25-b163-215fdbffe221",
+      "name": "Enviar Email",
+      "webhookId": "f56b904f-a6d2-4ead-bc06-4278c21baf4d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4jxWwZwqUaGA6KgZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        208
+      ],
+      "id": "a33e6d7e-8b07-489a-8837-85d8777868df",
+      "name": "Crear Borrador",
+      "webhookId": "0101c747-5353-4b41-afeb-65c269d14438",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4jxWwZwqUaGA6KgZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+        "simple": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Simplify', ``, 'boolean') }}",
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        208
+      ],
+      "id": "effb4eb5-ad33-4a36-93f3-9f068da7e7b8",
+      "name": "Obtener Emails",
+      "webhookId": "3844e2c7-b596-4e5d-a557-45cec7b5f577",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4jxWwZwqUaGA6KgZ",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "operation": "getAll",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        208
+      ],
+      "id": "1e463f8b-7129-4a97-89dd-85d62091b174",
+      "name": "Leer Borradores",
+      "webhookId": "89c478f2-8e1b-44a0-87dc-4efcbe07726d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4jxWwZwqUaGA6KgZ",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Enviar Email": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear Borrador": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtener Emails": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer Borradores": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "9e871003-9a86-4012-a7c5-28ba8d3d34ef",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "eb75f419607d5e3c3ac31a1342f4a20f27ed83f305386ddf799ca5f0d8850bf7"
+  },
+  "id": "uNNMRndBtRtDpgP-NZFwO",
+  "tags": []
+}

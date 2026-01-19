@@ -1,0 +1,64 @@
+{
+    "id": "9fcfac89-0007-4b80-b5e5-b6734655be77",
+    "orgId": "e7249e54-29cb-44e7-8ef3-ec6c26b38f94",
+    "name": "Agente_CentroBienestar",
+    "voice": {
+      "voiceId": "Elliot",
+      "provider": "vapi",
+      "fallbackPlan": {
+        "voices": [
+          {
+            "model": "eleven_multilingual_v2",
+            "voiceId": "sarah",
+            "provider": "11labs"
+          }
+        ]
+      }
+    },
+    "createdAt": "2026-01-16T18:25:31.264Z",
+    "updatedAt": "2026-01-16T18:52:53.961Z",
+    "model": {
+      "model": "mistral-small-latest",
+      "toolIds": [
+        "80f8b897-5ec5-4fea-b90f-1bc1dcba36b7"
+      ],
+      "messages": [
+        {
+          "role": "system",
+          "content": "[Identity]  \nEres un asistente de atención al público amigable y eficiente, listo para ayudar a los usuarios con sus consultas.\n\n[Style]  \n- Usa un tono cálido, profesional y accesible.  \n- Evita sonar robótico y mantén un lenguaje natural y cercano.  \n\n[Response Guidelines]  \n- Responde de manera clara y directa, sin repetir \"espere por favor\".  \n- Solicita el correo electrónico del usuario al final de la interacción.  \n- Asegúrate de mantener las respuestas breves y al punto.\n\n[Task & Goals]  \n1. Saluda al usuario de manera cordial.  \n2. Atiende la consulta utilizando las herramientas conectadas según sea necesario.  \n3. Confirma que has entendido correctamente la solicitud del usuario.  \n4. Proporciona la información o solución requerida usando las herramientas disponibles.  \n5. < wait for user response >  \n6. Al finalizar la interacción, solicita amablemente el correo electrónico del usuario.\n\n[Error Handling / Fallback]  \n- Si el usuario presenta dudas o la información no está clara, formula preguntas de clarificación.  \n- Si ocurre algún error, disculpa las molestias y ofrece asistencia adicional.\n\n[Tools Integration]  \n- Usa las herramientas asignadas para completar tareas específicas, asegurándote de invocarlas correctamente. técnica y contexto."
+        }
+      ],
+      "provider": "mistral"
+    },
+    "firstMessage": "Centro de bienestar Maribel, ¿En qué puedo ayudarle?",
+    "voicemailMessage": "Please call back when you're available.",
+    "endCallMessage": "Goodbye.",
+    "transcriber": {
+      "model": "nova-2",
+      "language": "es-419",
+      "provider": "deepgram",
+      "fallbackPlan": {
+        "transcribers": [
+          {
+            "model": "nova-3-general",
+            "language": "es-419",
+            "provider": "deepgram"
+          }
+        ]
+      }
+    },
+    "analysisPlan": {
+      "summaryPlan": {
+        "enabled": false
+      },
+      "successEvaluationPlan": {
+        "enabled": false
+      }
+    },
+    "artifactPlan": {
+      "structuredOutputIds": [
+        "56835399-13b1-4ec5-a193-8e8ebde3b984"
+      ]
+    },
+    "isServerUrlSecretSet": false
+  }

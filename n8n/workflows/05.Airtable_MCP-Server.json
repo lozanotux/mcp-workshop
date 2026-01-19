@@ -1,0 +1,595 @@
+{
+  "name": "Airtable_MCP-Server",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "986a376a-89da-43da-a4c2-f8acae3b5697"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2,
+      "position": [
+        -448,
+        -64
+      ],
+      "id": "895ce816-3db3-4909-bca3-ec81b3f71d38",
+      "name": "MCP Server Trigger",
+      "webhookId": "986a376a-89da-43da-a4c2-f8acae3b5697"
+    },
+    {
+      "parameters": {
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "app3N9WZbClPyPpXQ",
+          "mode": "list",
+          "cachedResultName": "Centro_Bienestar",
+          "cachedResultUrl": "https://airtable.com/app3N9WZbClPyPpXQ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblQq0sAwyhVAWLAO",
+          "mode": "list",
+          "cachedResultName": "Servicios",
+          "cachedResultUrl": "https://airtable.com/app3N9WZbClPyPpXQ/tblQq0sAwyhVAWLAO"
+        },
+        "filterByFormula": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Filter_By_Formula', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        -368,
+        144
+      ],
+      "id": "b0c65096-3f20-49a5-b100-36237a7dc209",
+      "name": "Obtener Registros",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "4W7lCeI1pva2YhDD",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "app3N9WZbClPyPpXQ",
+          "mode": "list",
+          "cachedResultName": "Centro_Bienestar",
+          "cachedResultUrl": "https://airtable.com/app3N9WZbClPyPpXQ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblQq0sAwyhVAWLAO",
+          "mode": "list",
+          "cachedResultName": "Servicios",
+          "cachedResultUrl": "https://airtable.com/app3N9WZbClPyPpXQ/tblQq0sAwyhVAWLAO"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre del Servicio": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Nombre_del_Servicio', ``, 'string') }}",
+            "Duracion (minutos)": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Duracion__minutos_', ``, 'string') }}",
+            "Precio (USD)": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Precio__USD_', ``, 'string') }}",
+            "Especialista": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Especialista', ``, 'string') }}",
+            "Disponibilidad": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Disponibilidad', ``, 'json') }}",
+            "Link de Reserva": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Link_de_Reserva', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Nombre del Servicio",
+              "displayName": "Nombre del Servicio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tipo",
+              "displayName": "Tipo",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Masaje",
+                  "value": "Masaje"
+                },
+                {
+                  "name": "Terapia Energetica",
+                  "value": "Terapia Energetica"
+                },
+                {
+                  "name": "Clase Grupal",
+                  "value": "Clase Grupal"
+                },
+                {
+                  "name": "Terapia Manual",
+                  "value": "Terapia Manual"
+                },
+                {
+                  "name": "Terapia Alternativa",
+                  "value": "Terapia Alternativa"
+                },
+                {
+                  "name": "Terapia Tradicional",
+                  "value": "Terapia Tradicional"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Duracion (minutos)",
+              "displayName": "Duracion (minutos)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Precio (USD)",
+              "displayName": "Precio (USD)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Especialista",
+              "displayName": "Especialista",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Disponibilidad",
+              "displayName": "Disponibilidad",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Lunes a Viernes",
+                  "value": "Lunes a Viernes"
+                },
+                {
+                  "name": "Martes y Jueves",
+                  "value": "Martes y Jueves"
+                },
+                {
+                  "name": "Lunes",
+                  "value": "Lunes"
+                },
+                {
+                  "name": "Miercoles y Viernes",
+                  "value": "Miercoles y Viernes"
+                },
+                {
+                  "name": "Lunes a Sabado",
+                  "value": "Lunes a Sabado"
+                },
+                {
+                  "name": "Todos los días",
+                  "value": "Todos los días"
+                },
+                {
+                  "name": "Martes",
+                  "value": "Martes"
+                },
+                {
+                  "name": "Jueves y Sabado",
+                  "value": "Jueves y Sabado"
+                },
+                {
+                  "name": "Lunes y Viernes",
+                  "value": "Lunes y Viernes"
+                },
+                {
+                  "name": "Sabados y Domingos",
+                  "value": "Sabados y Domingos"
+                },
+                {
+                  "name": "Viernes y Domingo",
+                  "value": "Viernes y Domingo"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ubicación",
+              "displayName": "Ubicación",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Sala 1",
+                  "value": "Sala 1"
+                },
+                {
+                  "name": "Sala 2",
+                  "value": "Sala 2"
+                },
+                {
+                  "name": "Sala Yoga",
+                  "value": "Sala Yoga"
+                },
+                {
+                  "name": "Sala 3",
+                  "value": "Sala 3"
+                },
+                {
+                  "name": "Sala Zen",
+                  "value": "Sala Zen"
+                },
+                {
+                  "name": "Sala Pilates",
+                  "value": "Sala Pilates"
+                },
+                {
+                  "name": "Sala Terapias",
+                  "value": "Sala Terapias"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Link de Reserva",
+              "displayName": "Link de Reserva",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        -128,
+        144
+      ],
+      "id": "dea898bb-826b-4820-9bd5-360c58a22cad",
+      "name": "Crear Registro",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "4W7lCeI1pva2YhDD",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "base": {
+          "__rl": true,
+          "value": "app3N9WZbClPyPpXQ",
+          "mode": "list",
+          "cachedResultName": "Centro_Bienestar",
+          "cachedResultUrl": "https://airtable.com/app3N9WZbClPyPpXQ"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblQq0sAwyhVAWLAO",
+          "mode": "list",
+          "cachedResultName": "Servicios",
+          "cachedResultUrl": "https://airtable.com/app3N9WZbClPyPpXQ/tblQq0sAwyhVAWLAO"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('id__using_to_match_', ``, 'string') }}",
+            "Nombre del Servicio": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Nombre_del_Servicio', ``, 'string') }}",
+            "Duracion (minutos)": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Duracion__minutos_', ``, 'string') }}",
+            "Precio (USD)": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Precio__USD_', ``, 'string') }}",
+            "Especialista": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Especialista', ``, 'string') }}",
+            "Disponibilidad": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Disponibilidad', ``, 'json') }}",
+            "Link de Reserva": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Link_de_Reserva', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "Nombre del Servicio",
+              "displayName": "Nombre del Servicio",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Tipo",
+              "displayName": "Tipo",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Masaje",
+                  "value": "Masaje"
+                },
+                {
+                  "name": "Terapia Energetica",
+                  "value": "Terapia Energetica"
+                },
+                {
+                  "name": "Clase Grupal",
+                  "value": "Clase Grupal"
+                },
+                {
+                  "name": "Terapia Manual",
+                  "value": "Terapia Manual"
+                },
+                {
+                  "name": "Terapia Alternativa",
+                  "value": "Terapia Alternativa"
+                },
+                {
+                  "name": "Terapia Tradicional",
+                  "value": "Terapia Tradicional"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Duracion (minutos)",
+              "displayName": "Duracion (minutos)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Precio (USD)",
+              "displayName": "Precio (USD)",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Especialista",
+              "displayName": "Especialista",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Disponibilidad",
+              "displayName": "Disponibilidad",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "array",
+              "options": [
+                {
+                  "name": "Lunes a Viernes",
+                  "value": "Lunes a Viernes"
+                },
+                {
+                  "name": "Martes y Jueves",
+                  "value": "Martes y Jueves"
+                },
+                {
+                  "name": "Lunes",
+                  "value": "Lunes"
+                },
+                {
+                  "name": "Miercoles y Viernes",
+                  "value": "Miercoles y Viernes"
+                },
+                {
+                  "name": "Lunes a Sabado",
+                  "value": "Lunes a Sabado"
+                },
+                {
+                  "name": "Todos los días",
+                  "value": "Todos los días"
+                },
+                {
+                  "name": "Martes",
+                  "value": "Martes"
+                },
+                {
+                  "name": "Jueves y Sabado",
+                  "value": "Jueves y Sabado"
+                },
+                {
+                  "name": "Lunes y Viernes",
+                  "value": "Lunes y Viernes"
+                },
+                {
+                  "name": "Sabados y Domingos",
+                  "value": "Sabados y Domingos"
+                },
+                {
+                  "name": "Viernes y Domingo",
+                  "value": "Viernes y Domingo"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ubicación",
+              "displayName": "Ubicación",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "Sala 1",
+                  "value": "Sala 1"
+                },
+                {
+                  "name": "Sala 2",
+                  "value": "Sala 2"
+                },
+                {
+                  "name": "Sala Yoga",
+                  "value": "Sala Yoga"
+                },
+                {
+                  "name": "Sala 3",
+                  "value": "Sala 3"
+                },
+                {
+                  "name": "Sala Zen",
+                  "value": "Sala Zen"
+                },
+                {
+                  "name": "Sala Pilates",
+                  "value": "Sala Pilates"
+                },
+                {
+                  "name": "Sala Terapias",
+                  "value": "Sala Terapias"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Link de Reserva",
+              "displayName": "Link de Reserva",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtableTool",
+      "typeVersion": 2.1,
+      "position": [
+        48,
+        144
+      ],
+      "id": "70e7ef06-42fe-403c-8620-60a6b3c00d0c",
+      "name": "Actualizar Registro",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "4W7lCeI1pva2YhDD",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Obtener Registros": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear Registro": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar Registro": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP Server Trigger",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "cb74ae7c-8c29-48e2-bc55-3ea84155e6a0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "eb75f419607d5e3c3ac31a1342f4a20f27ed83f305386ddf799ca5f0d8850bf7"
+  },
+  "id": "CxR-ZLdR48pg4BdxRA0Xr",
+  "tags": []
+}
